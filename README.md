@@ -69,7 +69,7 @@ https://jpainter78-blip.github.io/
 
 Preview pages send `noindex, nofollow` and `robots.txt` is `Disallow: /`. There is no `CNAME` file and no custom domain.
 
-The Pages site already exists with the legacy source (branch `main`, folder `/`). Switching it to GitHub Actions needs a repo admin (Settings → Pages → Build and deployment → Source: **GitHub Actions**). The deploy job cannot publish until that source is selected. After the switch, re-run the "Deploy GitHub Pages" workflow.
+The Pages site was created with the legacy source (branch `main`, folder `/`). Switching it to GitHub Actions needs a repo admin (Settings → Pages → Build and deployment → Source: **GitHub Actions**). This repo's automation token cannot change that setting. Until it is switched, a push also starts GitHub's branch publisher, and a successful branch publish replaces the Actions deployment. `_config.yml` is intentionally invalid YAML so that branch publisher fails and leaves the Actions preview in place. The Python build does not read `_config.yml`. Delete it after the source is GitHub Actions, then re-run "Deploy GitHub Pages".
 
 GitHub Pages serves `/<slug>.html` at that exact URL (no redirect that strips `.html`). Three extensionless pages (`/our-big-event`, `/privacy-policy`, `/terms-and-conditions`) are also written as `<name>/index.html` so those paths resolve. Listing pages are `/` and `/pageN/`.
 

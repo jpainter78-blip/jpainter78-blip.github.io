@@ -1,0 +1,5 @@
+# Stops GitHub's legacy "Deploy from a branch" publisher from replacing the
+# Actions preview. Jekyll cannot parse this file, so that build fails.
+# tools/build.py does not read it.
+# After Settings → Pages → Source is GitHub Actions, delete this file.
+theme: [
