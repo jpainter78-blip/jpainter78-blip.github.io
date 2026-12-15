@@ -1,0 +1,16 @@
+# Example only - nothing here is deployed.
+name = "joshpaintersold-forms"
+main = "forms-worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+NOTIFY_TO = "REPLACE-WITH-JOSH-EMAIL"
+MAIL_FROM = "Website Forms <forms@joshpaintersold.com>"   # sender domain must be verified with the email provider
+ALLOWED_ORIGIN = "https://joshpaintersold.com"
+THANK_YOU_URL = "https://joshpaintersold.com/thank-you.html"
+SIERRA_ENABLED = "false"          # flip to "true" after a test with a throwaway lead
+# Assign Sierra leads to Josh - set whichever you know (see tools/FORMS.md "Finding Josh's agent id"):
+# SIERRA_ASSIGN_AGENT_EMAIL = "josh's email exactly as stored in Sierra"
+# SIERRA_ASSIGN_AGENT_USER_ID = "123456"
+# SIERRA_ASSIGN_AGENT_SITE_ID = "123456"
+# Secrets (never in this file):  wrangler secret put SIERRA_API_KEY ; wrangler secret put RESEND_API_KEY

@@ -1,0 +1,20 @@
+{
+ "static_pages": [
+  {
+   "path": "our-big-event.html",
+   "extensionless": true,
+   "lastmod": "2026-12-14T16:29:24+00:00"
+  },
+  {
+   "path": "privacy-policy.html",
+   "extensionless": true,
+   "lastmod": "2026-12-14T16:29:24+00:00"
+  },
+  {
+   "path": "terms-and-conditions.html",
+   "extensionless": true,
+   "lastmod": "2026-12-14T16:29:24+00:00"
+  }
+ ],
+ "listing_pages_at_bootstrap": 19
+}

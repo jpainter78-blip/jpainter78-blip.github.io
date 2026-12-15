@@ -1,0 +1,344 @@
+{
+ "generated_from": "public Paperform pages fetched 2026-12-15 (window._state)",
+ "forms": [
+  {
+   "id": "contact",
+   "path": "contact.html",
+   "paperform_slug": "josh-painter-contact-us",
+   "page_title": "Contact Us | Josh Painter",
+   "meta_description": "We will help you sell your home at the price and terms you want.",
+   "h1": "Get the Most From Your Next Move",
+   "h2": "Find out what your next best move looks like.",
+   "intro": [
+    "If you’re curious about the market, need advice, or just want to talk through your options, we’re here. Fill out the form below, and we’ll reach out to set up a time to connect. No pressure, just a friendly conversation to help point you in the right direction."
+   ],
+   "button": "Schedule a Call",
+   "confirmation_title": "Success!",
+   "confirmation_body": "You'll get an email with next steps shortly.",
+   "consent_text": "Upon your submission, you agree to our Privacy Policy and that we may contact you.",
+   "privacy_url": "https://www.impactca.com/privacy-policy/",
+   "paperform_privacy_url": "https://www.impactca.com/privacy-policy/",
+   "fields": [
+    {
+     "name": "interest",
+     "label": "Which of the following applies to you?",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "checkbox",
+     "options": [
+      "Buying a Home",
+      "Selling a Home",
+      "Need Financing"
+     ],
+     "allow_other": false
+    },
+    {
+     "name": "situation",
+     "label": "Are there any specifics you'd like to share about your situation?",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "textarea",
+     "rows": 3
+    },
+    {
+     "name": "first_name",
+     "label": "First Name",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "text",
+     "rows": 1
+    },
+    {
+     "name": "last_name",
+     "label": "Last Name",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "text",
+     "rows": 1
+    },
+    {
+     "name": "email",
+     "label": "Email",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "email"
+    },
+    {
+     "name": "phone",
+     "label": "Phone",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "tel",
+     "phone_format": "US Phone Number"
+    }
+   ],
+   "paperform_banner": "https://s3.amazonaws.com/pf-form-assets-01/u-102935/assets/2026-05-15/v513bxu/1055df328f7eec8c1cd2862b.png",
+   "routing": {
+    "email": true,
+    "sierra": true
+   }
+  },
+  {
+   "id": "mortgage-quote",
+   "path": "mortgage-quote.html",
+   "paperform_slug": "get-free-mortgage-quote-impact-lending",
+   "page_title": "Get Your Free Mortgage Rate Quote | Josh Painter",
+   "meta_description": "Fill out the short form below to get your personalized mortgage rate quote.",
+   "h1": "Free Mortgage Rate Quote",
+   "h2": "See how low your payment could be",
+   "intro": [
+    "Fill out the short form below to get started. Once I receive your information, I’ll reach out to schedule a quick call. That way I can learn more about your situation and walk you through the most accurate mortgage rate options available for you."
+   ],
+   "button": "Submit",
+   "confirmation_title": "Success!",
+   "confirmation_body": "You'll get an email with next steps shortly.",
+   "consent_text": "Upon your submission, you agree to our Privacy Policy and that we may contact you.",
+   "privacy_url": "https://www.impactca.com/privacy-policy/",
+   "paperform_privacy_url": "https://www.impactca.com/privacy-policy/",
+   "fields": [
+    {
+     "name": "loan_goal",
+     "label": "Are you buying, refinancing, or both?",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "checkbox",
+     "options": [
+      "Buying",
+      "Refinancing",
+      "Both, Refinancing & Buying"
+     ],
+     "allow_other": false
+    },
+    {
+     "name": "first_name",
+     "label": "First Name",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "text",
+     "rows": 1
+    },
+    {
+     "name": "last_name",
+     "label": "Last Name",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "text",
+     "rows": 1
+    },
+    {
+     "name": "email",
+     "label": "Email",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "email"
+    },
+    {
+     "name": "phone",
+     "label": "Phone",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "tel",
+     "phone_format": "US Phone Number"
+    }
+   ],
+   "paperform_banner": "https://s3.amazonaws.com/pf-form-assets-01/u-102935/assets/2026-05-15/mn13byu/1055df328f7eec8c1cd2862b.png",
+   "routing": {
+    "email": true,
+    "sierra": true
+   }
+  },
+  {
+   "id": "home-value",
+   "path": "home-value.html",
+   "paperform_slug": "josh-painter-home-value",
+   "page_title": "Home Value Estimate | Josh Painter",
+   "meta_description": "Don’t trust an automated tool. Get a personalized home valuation directly from Josh Painter.",
+   "h1": "Free Home Price Estimate",
+   "h2": "Get a real-world home value estimate that's accurate",
+   "intro": [
+    "Find out what your home is worth based on our detailed analysis.",
+    "You'll receive an accurate value based on current market trends with 5 simple questions."
+   ],
+   "button": "Get Estimate",
+   "confirmation_title": "Success!",
+   "confirmation_body": "You'll get an email with next steps shortly.",
+   "consent_text": "Upon your submission, you agree to our Privacy Policy and that we may contact you.",
+   "privacy_url": "https://www.impactca.com/privacy-policy/",
+   "paperform_privacy_url": "https://www.impactca.com/privacy-policy/",
+   "fields": [
+    {
+     "name": "address",
+     "label": "Enter your full address",
+     "required": true,
+     "help": "Please include your City and Province.",
+     "placeholder": "",
+     "type": "text",
+     "rows": 1
+    },
+    {
+     "name": "home_condition",
+     "label": "What is the condition of your home?",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "radio",
+     "options": [
+      "Needs nothing",
+      "Needs a little work",
+      "Needs significant work",
+      "Tear down"
+     ],
+     "allow_other": false
+    },
+    {
+     "name": "property_type",
+     "label": "What type of property is this?",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "radio",
+     "options": [
+      "Single-family home",
+      "Condominium",
+      "Townhouse",
+      "Vacant lot",
+      "Mobile home"
+     ],
+     "allow_other": true
+    },
+    {
+     "name": "year_built",
+     "label": "Roughly, when was your home built?",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "radio",
+     "options": [
+      "2000 or later",
+      "1990s",
+      "1980s",
+      "1970s",
+      "1960s",
+      "Before 1960"
+     ],
+     "allow_other": false
+    },
+    {
+     "name": "working_with_agent",
+     "label": "Are you currently working with a real estate agent?",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "radio",
+     "options": [
+      "Yes",
+      "No"
+     ],
+     "allow_other": false
+    },
+    {
+     "name": "email",
+     "label": "Email",
+     "required": true,
+     "help": "",
+     "placeholder": "Where should we send your estimate?",
+     "type": "email"
+    },
+    {
+     "name": "first_name",
+     "label": "First Name",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "text",
+     "rows": 1
+    },
+    {
+     "name": "last_name",
+     "label": "Last Name",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "text",
+     "rows": 1
+    },
+    {
+     "name": "phone",
+     "label": "Phone",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "tel",
+     "phone_format": "US Phone Number"
+    }
+   ],
+   "paperform_banner": "https://s3.amazonaws.com/pf-form-assets-01/u-102935/assets/2026-05-15/sf13bjk/1055df328f7eec8c1cd2862b.png",
+   "routing": {
+    "email": true,
+    "sierra": true
+   }
+  },
+  {
+   "id": "join-our-team",
+   "path": "join-our-team.html",
+   "paperform_slug": "josh-painter-join-our-team",
+   "page_title": "Join Our Team | Josh Painter",
+   "meta_description": "Become a Top Producing Agent. We’ll put you on a plan for success.",
+   "h1": "Join Our Team",
+   "h2": "Become a part of our growing team",
+   "intro": [
+    "Take a moment to fill out the form and tell us more about yourself. Once we receive your information, we’ll get in touch to discuss how you can join our team. We look forward to connecting with you and exploring future opportunities."
+   ],
+   "button": "Join Our Team",
+   "confirmation_title": "Success!",
+   "confirmation_body": "You'll get an email with next steps shortly.",
+   "consent_text": "Upon your submission, you agree to our Privacy Policy and that we may contact you.",
+   "privacy_url": "https://www.impactca.com/privacy-policy/",
+   "paperform_privacy_url": "https://successwithmarcus.com/privacy-policy/",
+   "fields": [
+    {
+     "name": "email",
+     "label": "Email",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "email"
+    },
+    {
+     "name": "full_name",
+     "label": "Full Name",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "text",
+     "rows": 1
+    },
+    {
+     "name": "phone",
+     "label": "Phone",
+     "required": true,
+     "help": "",
+     "placeholder": "",
+     "type": "tel",
+     "phone_format": "US Phone Number"
+    }
+   ],
+   "paperform_banner": "https://s3.amazonaws.com/pf-form-assets-01/u-102935/assets/2026-05-15/0k13btv/1055df328f7eec8c1cd2862b.png",
+   "routing": {
+    "email": true,
+    "sierra": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+# Build output (rebuilt by tools/build.py and by GitHub Actions)
+site-output/
+preview/
+dist/
+build/
+out/
+
+# Local form captures from tools/serve_preview.py
+form-submissions/
+
+# Python
+__pycache__/
+*.py[cod]
+.Python
+
+# OS / editor
+.DS_Store
+*.swp
+.env

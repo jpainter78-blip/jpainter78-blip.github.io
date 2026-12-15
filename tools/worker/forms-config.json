@@ -1,0 +1,255 @@
+[
+ {
+  "id": "contact",
+  "title": "Get the Most From Your Next Move",
+  "routing": {
+   "email": true,
+   "sierra": true
+  },
+  "fields": [
+   {
+    "name": "interest",
+    "label": "Which of the following applies to you?",
+    "type": "checkbox",
+    "required": true,
+    "options": [
+     "Buying a Home",
+     "Selling a Home",
+     "Need Financing"
+    ],
+    "allow_other": false
+   },
+   {
+    "name": "situation",
+    "label": "Are there any specifics you'd like to share about your situation?",
+    "type": "textarea",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "first_name",
+    "label": "First Name",
+    "type": "text",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "last_name",
+    "label": "Last Name",
+    "type": "text",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   }
+  ]
+ },
+ {
+  "id": "mortgage-quote",
+  "title": "Free Mortgage Rate Quote",
+  "routing": {
+   "email": true,
+   "sierra": true
+  },
+  "fields": [
+   {
+    "name": "loan_goal",
+    "label": "Are you buying, refinancing, or both?",
+    "type": "checkbox",
+    "required": true,
+    "options": [
+     "Buying",
+     "Refinancing",
+     "Both, Refinancing & Buying"
+    ],
+    "allow_other": false
+   },
+   {
+    "name": "first_name",
+    "label": "First Name",
+    "type": "text",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "last_name",
+    "label": "Last Name",
+    "type": "text",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   }
+  ]
+ },
+ {
+  "id": "home-value",
+  "title": "Free Home Price Estimate",
+  "routing": {
+   "email": true,
+   "sierra": true
+  },
+  "fields": [
+   {
+    "name": "address",
+    "label": "Enter your full address",
+    "type": "text",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "home_condition",
+    "label": "What is the condition of your home?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Needs nothing",
+     "Needs a little work",
+     "Needs significant work",
+     "Tear down"
+    ],
+    "allow_other": false
+   },
+   {
+    "name": "property_type",
+    "label": "What type of property is this?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Single-family home",
+     "Condominium",
+     "Townhouse",
+     "Vacant lot",
+     "Mobile home"
+    ],
+    "allow_other": true
+   },
+   {
+    "name": "year_built",
+    "label": "Roughly, when was your home built?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "2000 or later",
+     "1990s",
+     "1980s",
+     "1970s",
+     "1960s",
+     "Before 1960"
+    ],
+    "allow_other": false
+   },
+   {
+    "name": "working_with_agent",
+    "label": "Are you currently working with a real estate agent?",
+    "type": "radio",
+    "required": true,
+    "options": [
+     "Yes",
+     "No"
+    ],
+    "allow_other": false
+   },
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "first_name",
+    "label": "First Name",
+    "type": "text",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "last_name",
+    "label": "Last Name",
+    "type": "text",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   }
+  ]
+ },
+ {
+  "id": "join-our-team",
+  "title": "Join Our Team",
+  "routing": {
+   "email": true,
+   "sierra": false
+  },
+  "fields": [
+   {
+    "name": "email",
+    "label": "Email",
+    "type": "email",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "full_name",
+    "label": "Full Name",
+    "type": "text",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   },
+   {
+    "name": "phone",
+    "label": "Phone",
+    "type": "tel",
+    "required": true,
+    "options": null,
+    "allow_other": null
+   }
+  ]
+ }
+]

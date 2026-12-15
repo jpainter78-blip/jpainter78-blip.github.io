@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Josh Painter: Best Real Estate Agent and Lender in Southern California</title>
+    <description>I’ll guide you through all your options for buying, selling, or refinancing your SoCal home, while providing insights into our local market, so you can make the best decision for your move.</description>
+    <link>https://joshpaintersold.com/</link>
+    <atom:link href="https://joshpaintersold.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <pubDate>{{now}}</pubDate>
+    <lastBuildDate>{{now}}</lastBuildDate>
+    <generator>Jekyll v3.10.0</generator>
+    

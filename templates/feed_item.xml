@@ -1,0 +1,7 @@
+      <item>
+        <title>{{title}}</title>
+        <description>{{description}}</description>
+        <pubDate>{{pubdate}}</pubDate>
+        <link>{{link}}</link>
+        <guid isPermaLink="true">{{link}}</guid>
+{{categories}}      </item>

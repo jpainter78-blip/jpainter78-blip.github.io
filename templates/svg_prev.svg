@@ -1,0 +1,14 @@
+<svg id="Layer_1"
+        data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26.07 26.65">
+        <defs>
+          <style>
+            .cls-1 {
+              fill: $brand
+            }
+          </style>
+        </defs>
+        <title>arrow_left</title>
+        <path class="cls-1"
+          d="M672.44 767a1 1 0 0 0 0 .13 1 1 0 0 0 0 .22 1 1 0 0 0 .29.71l12 12a1 1 0 0 0 1.41 0 1.25 1.25 0 0 0 0-1.61L675.77 768h21.66a1 1 0 1 0 0-2h-21.71l10.41-10.72a.89.89 0 0 0 0-1.32 1 1 0 0 0-.69-.23 1 1 0 0 0-.72.33l-12 12.57a1 1 0 0 0-.28.37z"
+          transform="translate(-672.37 -753.74)" />
+      </svg>
