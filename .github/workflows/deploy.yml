@@ -1,8 +1,5 @@
-# Preview review build on GitHub Pages.
-# Switch the public site later by editing the env block below:
-#   BUILD_TARGET: production
-#   CUSTOM_DOMAIN: joshpaintersold.com
-# Leave CUSTOM_DOMAIN empty until the custom domain is ready. Do not add a CNAME file before then.
+# Production build on GitHub Pages, with CNAME written into the artifact.
+# For a noindex review build, set BUILD_TARGET to preview and CUSTOM_DOMAIN to "".
 name: Deploy GitHub Pages
 
 on:
@@ -20,8 +17,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  BUILD_TARGET: preview
-  CUSTOM_DOMAIN: ""
+  BUILD_TARGET: production
+  CUSTOM_DOMAIN: joshpaintersold.com
 
 jobs:
   build:

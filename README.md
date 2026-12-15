@@ -53,7 +53,7 @@ python3 tools/serve_preview.py --port 8099     # serves site-output/preview exac
 ```
 A temporary public link needs a tunnel (trial used a no-signup SSH tunnel, 60-minute lifetime).
 
-## Hosting: GitHub Pages (preview)
+## Hosting: GitHub Pages (production)
 
 Pushes to `main` run `.github/workflows/deploy.yml`. The workflow uses Python 3 only (the build imports the standard library; nothing to pip-install), runs:
 
@@ -63,45 +63,33 @@ python3 tools/build.py --target "$BUILD_TARGET"
 
 and deploys `site-output/$BUILD_TARGET` with `actions/configure-pages`, `actions/upload-pages-artifact`, and `actions/deploy-pages`.
 
-`BUILD_TARGET` is set at the top of the workflow. It is `preview` for this review build, so the live site is:
-
-https://jpainter78-blip.github.io/
-
-Preview pages send `noindex, nofollow` and `robots.txt` is `Disallow: /`. There is no `CNAME` file and no custom domain.
-
-Pages source is GitHub Actions (`build_type: workflow`). Pushes to `main` publish only through this workflow.
-
-GitHub Pages serves `/<slug>.html` at that exact URL (no redirect that strips `.html`). Three extensionless pages (`/our-big-event`, `/privacy-policy`, `/terms-and-conditions`) are also written as `<name>/index.html` so those paths resolve. Listing pages are `/` and `/pageN/`.
-
-### Switch to the production build
-
-Change the single env var in `.github/workflows/deploy.yml`:
-
 ```yaml
 env:
   BUILD_TARGET: production
+  CUSTOM_DOMAIN: joshpaintersold.com
 ```
 
-Commit and push to `main`. Production keeps tracking, the original `robots.txt`, `sitemap.xml`, and `feed.xml`, and removes the Vyral footer credit and Vyral copyright meta. It is indexable. Do this only when the review is done.
+`CUSTOM_DOMAIN` is written into `CNAME` inside the published folder. There is no `CNAME` file in the repo root. Pages source is GitHub Actions (`build_type: workflow`).
 
-`CUSTOM_DOMAIN` in the same `env:` block stays empty until cutover. When it is set, the workflow writes that value into `CNAME` inside the published folder (GitHub Pages reads `CNAME` from the artifact, not from the repo root).
+Production keeps tracking, the original `robots.txt`, `sitemap.xml`, and `feed.xml`, and removes the Vyral footer credit and Vyral copyright meta. It is indexable. To publish the noindex review build again, set `BUILD_TARGET` back to `preview` and clear `CUSTOM_DOMAIN`.
 
-### Add joshpaintersold.com later
+GitHub Pages serves `/<slug>.html` at that exact URL (no redirect that strips `.html`). Three extensionless pages (`/our-big-event`, `/privacy-policy`, `/terms-and-conditions`) are also written as `<name>/index.html` so those paths resolve. Listing pages are `/` and `/pageN/`.
 
-Do this only after `BUILD_TARGET` is `production` and the github.io site looks right.
+### Custom domain (DNS still to do)
 
-1. In `.github/workflows/deploy.yml` set `CUSTOM_DOMAIN: joshpaintersold.com` (and keep `BUILD_TARGET: production`). Push to `main`. That writes `CNAME` into the deployed site. Do not commit a `CNAME` file before this.
-2. In the repo on GitHub: Settings → Pages → Custom domain → `joshpaintersold.com`, and enforce HTTPS once the certificate is issued.
-3. In GoDaddy DNS, point the site at GitHub Pages and leave email alone:
+The workflow and Pages custom domain are `joshpaintersold.com`. GitHub will redirect `https://jpainter78-blip.github.io/` there once that domain is saved. DNS is not changed in this repo.
+
+1. In the repo on GitHub: Settings → Pages → Custom domain → `joshpaintersold.com`, and enforce HTTPS once the certificate is issued.
+2. In GoDaddy DNS, point the site at GitHub Pages and leave email alone:
    * Apex `A` records: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
    * `www` `CNAME`: `jpainter78-blip.github.io`
    * Leave the MX records (GoDaddy email) and the Google site-verification TXT record as they are.
-4. Keep the CloudCannon site up until `https://joshpaintersold.com/` serves this build, then cancel the agency hosting. Re-submit `sitemap.xml` in Search Console.
-5. Form thank-you redirects follow `data/config.json` → `thank_you_url`. The production value is already `https://joshpaintersold.com/thank-you.html`. The preview value stays on github.io so review submissions return to the preview thank-you page.
+3. Keep the CloudCannon site up until `https://joshpaintersold.com/` serves this build, then cancel the agency hosting. Re-submit `sitemap.xml` in Search Console.
+4. Form thank-you redirects follow `data/config.json` → `thank_you_url`. The production value is already `https://joshpaintersold.com/thank-you.html`. The preview value stays on github.io so review submissions return to the preview thank-you page.
 
 ## Forms and icons (no Vyral accounts needed)
 * Font Awesome: the Vyral kit (`kit.fontawesome.com/f26bb5781d.js`, which was Font Awesome *Free* 6.7.2) is replaced at build time by the same version self-hosted in `src/static/vendor/fontawesome/` (CSS + woff2; includes Solid, Regular and Brands). Check with `tools/verify.py --out site-output/production --icons`.
-* Forms: contact, quote, home value and join-our-team post to [FormSubmit](https://formsubmit.co) at `jpainter78@gmail.com`. Both targets use that endpoint. See `tools/FORMS.md`. The first real submission sends a one-time activation email to that inbox. `tools/worker/` is unused.
+* Forms: contact, quote, home value and join-our-team post to the activated FormSubmit alias `https://formsubmit.co/b20152aeffda2d0c48ae2da7c796bc5f` (both targets). The inbox address is not in the form. See `tools/FORMS.md`. `tools/worker/` is unused.
 * Still external: the Emma newsletter signup (`app.e2ma.net`).
 
 ## Removed on request

@@ -1,8 +1,8 @@
 {
  "_comment": "Single place for site configuration. form_endpoint = where the on-site forms POST (plain HTML form, not AJAX). Override for one build with env FORM_ENDPOINT. thank_you_url is the FormSubmit _next redirect (must be an absolute URL). See tools/FORMS.md.",
  "form_endpoint": {
-  "preview": "https://formsubmit.co/jpainter78@gmail.com",
-  "production": "https://formsubmit.co/jpainter78@gmail.com"
+  "preview": "https://formsubmit.co/b20152aeffda2d0c48ae2da7c796bc5f",
+  "production": "https://formsubmit.co/b20152aeffda2d0c48ae2da7c796bc5f"
  },
  "form_subject": "New website lead - joshpaintersold.com",
  "thank_you_url": {

@@ -33,7 +33,7 @@ GitHub Pages cannot run a form backend. Every form is a plain HTML `POST` (the p
 
 | Key | preview | production |
 |---|---|---|
-| `form_endpoint` | `https://formsubmit.co/jpainter78@gmail.com` | `https://formsubmit.co/jpainter78@gmail.com` |
+| `form_endpoint` | `https://formsubmit.co/b20152aeffda2d0c48ae2da7c796bc5f` | `https://formsubmit.co/b20152aeffda2d0c48ae2da7c796bc5f` |
 | `thank_you_url` (`_next`) | `https://jpainter78-blip.github.io/thank-you.html` | `https://joshpaintersold.com/thank-you.html` |
 
 `form_subject` is `New website lead - joshpaintersold.com`. Each form appends its page title, for example `New website lead - joshpaintersold.com — Contact Us`.
@@ -49,9 +49,9 @@ Hidden fields written into every form by `tools/forms.py`:
 | `form_id`, `page_url` | which form and which page, included in the email |
 | `website` | extra empty honeypot (also used by the optional local preview handler) |
 
-Override the endpoint for a single build with `FORM_ENDPOINT=https://formsubmit.co/jpainter78@gmail.com`. The AJAX URL (`https://formsubmit.co/ajax/jpainter78@gmail.com`) is not used, because the forms do not submit with JavaScript.
+Override the endpoint for a single build with `FORM_ENDPOINT=https://formsubmit.co/b20152aeffda2d0c48ae2da7c796bc5f`. The AJAX URL is not used, because the forms do not submit with JavaScript.
 
-**First submission:** FormSubmit sends a one-time activation email to **jpainter78@gmail.com**. Until that link is clicked, submissions are not delivered. After activation, each lead arrives at that Gmail address and the visitor is redirected to the thank-you page. Submit one real test from each form after activating, then ignore or delete those test emails.
+The endpoint is FormSubmit's private alias. The inbox address is not in the page. FormSubmit is already activated, so leads are delivered to jpainter78@gmail.com and the visitor is redirected to the thank-you page. The one-time activation email was the first step; it does not need to be repeated.
 
 Spam: FormSubmit's `_honey` field, plus the empty `website` field. There is no Cloudflare Worker and no Resend account. `tools/worker/` is unused leftover from an earlier plan and is not part of the deploy.
 
