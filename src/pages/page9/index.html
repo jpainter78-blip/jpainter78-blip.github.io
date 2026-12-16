@@ -199,18 +199,27 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
       
 
-      <video poster="/uploads/josh-painter-hero-poster.jpg" preload="auto" playsinline autoplay muted loop>
-        <source media="(max-width: 767px)" src="/uploads/josh-painter-hero-bg-mobile.mp4" type="video/mp4">
-        <source src="/uploads/josh-painter-hero-bg.mp4" type="video/mp4">
-      </video>
       <script>
         (function () {
-          var v = document.currentScript.previousElementSibling;
-          if (!v || v.tagName !== "VIDEO") return;
           var narrow = window.matchMedia("(max-width: 767px)").matches;
-          v.src = narrow ? "/uploads/josh-painter-hero-bg-mobile.mp4" : "/uploads/josh-painter-hero-bg.mp4";
-          var play = v.play();
-          if (play && play.catch) play.catch(function () {});
+          var src = narrow ? "/uploads/josh-painter-hero-bg-mobile.mp4" : "/uploads/josh-painter-hero-bg.mp4";
+          document.write('<video id="hero-bg" src="' + src + '" poster="/uploads/josh-painter-hero-poster.jpg" preload="auto" autoplay muted loop playsinline webkit-playsinline></video>');
+        })();
+      </script>
+      <script>
+        (function () {
+          var v = document.getElementById("hero-bg");
+          if (!v) return;
+          v.muted = true;
+          v.defaultMuted = true;
+          v.playsInline = true;
+          function start() {
+            var play = v.play();
+            if (play && play.catch) play.catch(function () {});
+          }
+          if (v.readyState >= 2) start();
+          else v.addEventListener("loadeddata", start);
+          start();
         })();
       </script>
     </div>
