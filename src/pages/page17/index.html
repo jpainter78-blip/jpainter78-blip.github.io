@@ -199,13 +199,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       </div>
       
 
-      <script>
-        (function () {
-          var narrow = window.matchMedia("(max-width: 767px)").matches;
-          var src = narrow ? "/uploads/josh-painter-hero-bg-mobile.mp4" : "/uploads/josh-painter-hero-bg.mp4";
-          document.write('<video id="hero-bg" src="' + src + '" poster="/uploads/josh-painter-hero-poster.jpg" preload="auto" autoplay muted loop playsinline webkit-playsinline></video>');
-        })();
-      </script>
+      <video id="hero-bg" autoplay muted loop playsinline webkit-playsinline preload="metadata" poster="/uploads/josh-painter-hero-poster.jpg">
+        <source src="/uploads/josh-painter-hero-bg-mobile.mp4" type="video/mp4">
+      </video>
       <script>
         (function () {
           var v = document.getElementById("hero-bg");
@@ -213,13 +209,31 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           v.muted = true;
           v.defaultMuted = true;
           v.playsInline = true;
-          function start() {
-            var play = v.play();
-            if (play && play.catch) play.catch(function () {});
+          var replaced = false;
+          function tryPlay() {
+            if (replaced || !v.parentNode || !v.play) return;
+            var p = v.play();
+            if (p && p.catch) p.catch(function () { window.setTimeout(fallback, 1500); });
           }
-          if (v.readyState >= 2) start();
-          else v.addEventListener("loadeddata", start);
-          start();
+          function fallback() {
+            if (replaced || !v.parentNode) return;
+            if (!v.paused && v.currentTime > 0.05) return;
+            replaced = true;
+            var img = document.createElement("img");
+            img.src = "/uploads/josh-painter-hero-bg-mobile.mp4";
+            img.alt = "";
+            img.setAttribute("style", "position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;");
+            v.parentNode.replaceChild(img, v);
+          }
+          tryPlay();
+          window.setTimeout(fallback, 1500);
+          function nudge() {
+            window.removeEventListener("touchstart", nudge);
+            window.removeEventListener("scroll", nudge);
+            tryPlay();
+          }
+          window.addEventListener("touchstart", nudge, { passive: true });
+          window.addEventListener("scroll", nudge, { passive: true });
         })();
       </script>
     </div>
