@@ -1978,6 +1978,7 @@ a.ellipsis {
   gap: 2rem; }
 
 .hero-video-container {
+  background-image: url("/uploads/josh-painter-hero-poster.jpg");
   background-position: center;
   background-size: cover;
   height: 47.5rem;
