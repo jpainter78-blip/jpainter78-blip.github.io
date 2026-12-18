@@ -114,12 +114,37 @@ def total_pages(posts):
 def listing_path(n):
     return "index.html" if n == 1 else "page%d/index.html" % n
 
+# Homepage copy is filled only for listing page 1. Later listing pages keep the previous
+# heading, empty tagline, and description so a rebuild does not change those pages.
+HOMEPAGE_HEADING = "Temecula Real Estate Agent and Mortgage Broker: Josh Painter"
+HOMEPAGE_TAGLINE = "Get the Most from Your Next Move"
+HOMEPAGE_DESCRIPTION = (
+    "Josh Painter is a Temecula real estate agent and mortgage broker with Impact Real Estate "
+    "and Impact Lending. Get help buying, selling, or refinancing your home."
+)
+HOMEPAGE_BIO_EXTRA = (
+    ' Learn more about why buyers and sellers choose Josh Painter as their '
+    '<a href="/best-real-estate-agent-in-temecula-ca-josh-painter.html" '
+    'style="color:#ffffff;text-decoration:underline">'
+    "Best Real Estate Agent and Realtor in Temecula, CA</a>."
+)
+LISTING_HEADING = "Get the Most from Your Next Move"
+LISTING_DESCRIPTION = (
+    "I\u2019ll guide you through all your options for buying, selling, or refinancing your SoCal home, "
+    "while providing insights into our local market, so you can make the best decision for your move."
+)
+
 def render_listing(n, posts):
     total = total_pages(posts)
     cards = "\n".join(render_card(p) for p in posts[(n - 1) * PER_PAGE: n * PER_PAGE])
     pag = render_paginator(n, total)
     url = SITE_URL + ("/" if n == 1 else "/page%d/" % n)
-    return fill(tpl("listing.html"), cards=cards, paginator=pag, url=url)
+    if n == 1:
+        heading, tagline, meta, bio_extra = HOMEPAGE_HEADING, HOMEPAGE_TAGLINE, HOMEPAGE_DESCRIPTION, HOMEPAGE_BIO_EXTRA
+    else:
+        heading, tagline, meta, bio_extra = LISTING_HEADING, "", LISTING_DESCRIPTION, ""
+    return fill(tpl("listing.html"), cards=cards, paginator=pag, url=url,
+                hero_heading=heading, hero_tagline=tagline, meta_description=meta, bio_extra=bio_extra)
 
 def render_post(p, body, lead="<p>\u00a0</p>", extra_head=""):
     return fill(tpl("post.html"), title=esc(p["title"]), subtitle=esc(p["subtitle"]),
