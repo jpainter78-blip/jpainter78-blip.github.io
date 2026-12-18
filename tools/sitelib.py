@@ -155,9 +155,21 @@ def render_listing(n, posts):
     return fill(tpl("listing.html"), cards=cards, paginator=pag, url=url, page_title=title,
                 hero_heading=heading, hero_tagline=tagline, meta_description=meta, bio_extra=bio_extra)
 
+def post_search_description(p):
+    """Meta, Open Graph, and Twitter description.
+
+    An explicit meta_description is used as written, so an approved description
+    survives a later render. Otherwise the subtitle is cut at 160 characters.
+    The visible subtitle under the title is unchanged either way.
+    """
+    custom = (p.get("meta_description") or "").strip()
+    if custom:
+        return custom
+    return truncate(p.get("subtitle") or "")
+
 def render_post(p, body, lead="<p>\u00a0</p>", extra_head=""):
     return fill(tpl("post.html"), title=esc(p["title"]), subtitle=esc(p["subtitle"]),
-                meta_description=esc(truncate(p["subtitle"])), url=post_url(p),
+                meta_description=esc(post_search_description(p)), url=post_url(p),
                 thumb_abs=thumb_abs(p), lead=lead, body=body, watch_more="{{watch_more}}", extra_head=extra_head)
 
 def thumb_abs(p):
