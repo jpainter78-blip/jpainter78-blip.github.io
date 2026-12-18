@@ -154,7 +154,7 @@ def render_sitemap(posts, site, now=None):
     now = now or now_utc()
     stamp = now.strftime("%Y-%m-%dT%H:%M:%S+00:00")
     rows = [(SITE_URL + "/" + s["path"].replace(".html", "") if s.get("extensionless") else SITE_URL + "/" + s["path"], s["lastmod"]) for s in site["static_pages"]]
-    rows += [(post_url(p), p["date"]) for p in sorted(posts, key=lambda p: parse_date(p["date"]))]
+    rows += [(post_url(p), p.get("lastmod") or p["date"]) for p in sorted(posts, key=lambda p: parse_date(p["date"]))]
     total = total_pages(posts)
     rows += [(SITE_URL + ("/" if n == 1 else "/page%d/" % n), stamp) for n in range(1, total + 1)]
     out = ['<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n']
