@@ -22,7 +22,7 @@ Form pages are `noindex, follow` and are not in sitemap.xml (they are tools, not
 ## Things to know / decide
 * The Join Our Team Paperform's privacy link pointed at *successwithmarcus.com*, apparently a copy/paste leftover. The new form uses the Impact privacy policy like the other three.
 * The home-value help text says "City and Province" (copied exactly). For a California-only form "City and State" is probably better.
-* The site's own `/privacy-policy` and `/terms-and-conditions` pages are still a generic template ("ABC LIMITED"); the forms link to impactca.com's real policy instead. Worth replacing the site's copies.
+* `/privacy-policy` and `/terms-and-conditions` forward to the Impact Real Estate privacy policy and terms of service. The forms link to that same privacy policy.
 * Banner image on the forms is Josh's own image from Paperform, re-hosted at `/uploads/impact-form-banner.webp`.
 
 ## Where submissions go (FormSubmit)

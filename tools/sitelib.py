@@ -114,8 +114,10 @@ def total_pages(posts):
 def listing_path(n):
     return "index.html" if n == 1 else "page%d/index.html" % n
 
-# Homepage copy is filled only for listing page 1. Later listing pages keep the previous
-# heading, empty tagline, and description so a rebuild does not change those pages.
+# Page 1 is the homepage and keeps its own title, heading, tagline, and description.
+# Later listing pages put the page number in the title, heading, tagline, and description
+# so a rebuild stays correct when new posts shift which articles appear on each page.
+HOMEPAGE_TITLE = "Josh Painter: Best Real Estate Agent and Lender in Southern California"
 HOMEPAGE_HEADING = "Temecula Real Estate Agent and Mortgage Broker: Josh Painter"
 HOMEPAGE_TAGLINE = "Get the Most from Your Next Move"
 HOMEPAGE_DESCRIPTION = (
@@ -128,10 +130,12 @@ HOMEPAGE_BIO_EXTRA = (
     'style="color:#ffffff;text-decoration:underline">'
     "Best Real Estate Agent and Realtor in Temecula, CA</a>."
 )
-LISTING_HEADING = "Get the Most from Your Next Move"
+LISTING_TITLE = "Blog Page %d | Josh Painter"
+LISTING_HEADING = "Blog, Page %d"
+LISTING_TAGLINE = "Get the Most from Your Next Move"
 LISTING_DESCRIPTION = (
-    "I\u2019ll guide you through all your options for buying, selling, or refinancing your SoCal home, "
-    "while providing insights into our local market, so you can make the best decision for your move."
+    "Page %d of the Josh Painter blog, with earlier articles on Temecula real estate, "
+    "buying and selling a home, mortgages and refinancing."
 )
 
 def render_listing(n, posts):
@@ -140,10 +144,15 @@ def render_listing(n, posts):
     pag = render_paginator(n, total)
     url = SITE_URL + ("/" if n == 1 else "/page%d/" % n)
     if n == 1:
+        title = HOMEPAGE_TITLE
         heading, tagline, meta, bio_extra = HOMEPAGE_HEADING, HOMEPAGE_TAGLINE, HOMEPAGE_DESCRIPTION, HOMEPAGE_BIO_EXTRA
     else:
-        heading, tagline, meta, bio_extra = LISTING_HEADING, "", LISTING_DESCRIPTION, ""
-    return fill(tpl("listing.html"), cards=cards, paginator=pag, url=url,
+        title = LISTING_TITLE % n
+        heading = LISTING_HEADING % n
+        tagline = LISTING_TAGLINE
+        meta = LISTING_DESCRIPTION % n
+        bio_extra = ""
+    return fill(tpl("listing.html"), cards=cards, paginator=pag, url=url, page_title=title,
                 hero_heading=heading, hero_tagline=tagline, meta_description=meta, bio_extra=bio_extra)
 
 def render_post(p, body, lead="<p>\u00a0</p>", extra_head=""):
@@ -178,7 +187,7 @@ def render_feed(posts, feed_items, now=None):
 def render_sitemap(posts, site, now=None):
     now = now or now_utc()
     stamp = now.strftime("%Y-%m-%dT%H:%M:%S+00:00")
-    rows = [(SITE_URL + "/" + s["path"].replace(".html", "") if s.get("extensionless") else SITE_URL + "/" + s["path"], s["lastmod"]) for s in site["static_pages"]]
+    rows = [(SITE_URL + "/" + s["path"].replace(".html", "") if s.get("extensionless") else SITE_URL + "/" + s["path"], s["lastmod"]) for s in site["static_pages"] if s.get("sitemap", True)]
     rows += [(post_url(p), p.get("lastmod") or p["date"]) for p in sorted(posts, key=lambda p: parse_date(p["date"]))]
     total = total_pages(posts)
     rows += [(SITE_URL + ("/" if n == 1 else "/page%d/" % n), stamp) for n in range(1, total + 1)]
