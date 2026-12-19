@@ -39,7 +39,7 @@ def main():
     ap.add_argument("--category", action="append", default=[], help="RSS category (repeatable)")
     ap.add_argument("--youtube-id", help="optional YouTube video id to embed at the top of the post")
     ap.add_argument("--use-youtube-image", action="store_true", help="use the YouTube thumbnail instead of --thumbnail (needs --youtube-id)")
-    ap.add_argument("--extra-head-file", help="optional file whose contents go just before </head> (e.g. a JSON-LD <script> block)")
+    ap.add_argument("--extra-head-file", help="optional file whose contents go just before </head>. BlogPosting, BreadcrumbList, and FAQPage JSON-LD are added at build time from the page and data/posts.json; do not duplicate those blocks here.")
     ap.add_argument("--no-build", action="store_true")
     a = ap.parse_args()
 
