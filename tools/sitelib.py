@@ -46,7 +46,13 @@ def fill(template, **kw):
 
 # ---------- data ----------
 def parse_date(s):
-    return datetime.datetime.fromisoformat(s)
+    """ISO date or datetime. A date-only value is midnight UTC so it sorts with offset datetimes."""
+    if re.fullmatch(r"\d{4}-\d{2}-\d{2}", s):
+        s = s + "T00:00:00+00:00"
+    dt = datetime.datetime.fromisoformat(s)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=datetime.timezone.utc)
+    return dt
 
 def load_posts():
     posts = json.loads((DATA / "posts.json").read_text(encoding="utf-8"))
