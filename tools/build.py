@@ -5,12 +5,14 @@
   python3 tools/build.py --target production   -> site-output/production  (tracking kept, real robots/sitemap, Vyral credit removed)
   python3 tools/build.py --target both
 
-Derived at build time: homepage + /pageN/ listing pages, "Watch More" blocks in every post, sitemap.xml, feed.xml.
+Derived at build time: homepage + /pageN/ listing pages, "Watch More" blocks in every post,
+sitemap.xml, feed.xml, and JSON-LD (LocalBusiness cleanup, BlogPosting, BreadcrumbList, FAQPage).
 """
 import argparse, os, re, shutil, sys, pathlib, datetime
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from sitelib import *
 import forms as forms_mod
+import structured_data
 
 TRACKING_PATTERNS = [
     r"<!-- Facebook Pixel Code -->.*?<!-- End Facebook Pixel Code -->",
@@ -90,10 +92,13 @@ def build(target, out, now=None):
     if forms_mod.PLACEHOLDER_MARK in ep or not ep.startswith("https://"):
         print("WARNING: %s build: form endpoint is not an https URL (%s). Set data/config.json form_endpoint or env FORM_ENDPOINT (see tools/FORMS.md)." % (target, ep))
     extensionless = {s["path"] for s in site.get("static_pages", []) if s.get("extensionless")}
+    posts_by_path = {p["path"]: p for p in posts}
     n = 0
     for rel, h in all_pages(posts):
         h = common(h)
         h = to_preview(h) if target == "preview" else to_production(h)
+        # JSON-LD is derived here so new posts from add_post.py inherit it on the next build.
+        h = structured_data.apply(h, rel, posts_by_path)
         dest = out / rel; dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(h, encoding="utf-8"); n += 1
         # GitHub Pages serves /our-big-event from our-big-event/index.html. Keep the .html file too
